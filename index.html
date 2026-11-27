@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sagar & Kavya Together | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --w: min(100vw, 520px);
+      --rose: #c93b6b;
+      --berry: #591032;
+      --berry-deep: #33071b;
+      --blush: #fff7fa;
+      --silk: #fdf0f5;
+      --gold: #c89b54;
+      --gold-light: #f6e3ba;
+      --ink: #3b1825;
+      --muted: #724958;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: radial-gradient(circle at top center, #4f0917 0%, #180308 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--blush);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 65px rgba(0, 0, 0, 0.8);
+      overflow-x: hidden;
+    }
+
+    /* Floating Audio Control */
+    .audio-btn {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 246px));
+      z-index: 900;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 248, 251, 0.94);
+      border: 1.5px solid var(--gold);
+      color: var(--berry);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(51, 7, 27, 0.3);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .audio-btn.visible { display: flex; }
+
+    /* =====================================================
+       1. RED VELVET DRAMA STAGE CURTAIN SPLASH SCREEN
+       ===================================================== */
+    .stage-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      max-width: 520px;
+      margin: 0 auto;
+      z-index: 9999;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: auto;
+      transition: opacity 0.55s ease 1.35s;
+    }
+    .stage-overlay.opening {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Top Draped Velvet Valance (Pelmet) */
+    .stage-valance {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 8;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
+      transition: transform 1.25s cubic-bezier(0.55, 0.05, 0.25, 1) 0.25s;
+    }
+    .stage-overlay.opening .stage-valance {
+      transform: translateY(-115%);
+    }
+
+    /* Left & Right Pleated Velvet Curtain Panels */
+    .curtain-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+    }
+
+    .curtain-half {
+      width: 50.5%;
+      height: 104%;
+      position: relative;
+      /* Deep crimson velvet with vertical fabric pleats & warm center spotlight */
+      background-color: #6b0615;
+      background-image:
+        linear-gradient(180deg, rgba(18, 0, 4, 0.65) 0%, rgba(18, 0, 4, 0.08) 28%, rgba(18, 0, 4, 0.14) 72%, rgba(18, 0, 4, 0.72) 100%),
+        repeating-linear-gradient(
+          90deg,
+          #3c020a 0px,
+          #7e0a1d 12px,
+          #b31530 21px,
+          #8b0c21 30px,
+          #340208 42px
+        );
+      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.75);
+      transition: transform 1.65s cubic-bezier(0.62, 0.04, 0.24, 1);
+      will-change: transform;
+    }
+
+    .curtain-left {
+      transform-origin: left top;
+      border-right: 3px solid var(--gold);
+      box-shadow: inset -18px 0 28px rgba(0, 0, 0, 0.55), 4px 0 18px rgba(0, 0, 0, 0.65);
+    }
+    .curtain-right {
+      margin-left: -1%;
+      transform-origin: right top;
+      border-left: 3px solid var(--gold);
+      box-shadow: inset 18px 0 28px rgba(0, 0, 0, 0.55), -4px 0 18px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Gold Embroidered Inner Seam & Fringe Trim */
+    .curtain-left::after, .curtain-right::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 10px;
+      background: repeating-linear-gradient(180deg, #f6e3ba 0px, #c89b54 4px, #805719 7px, #f6e3ba 10px);
+      opacity: 0.75;
+    }
+    .curtain-left::after { right: 5px; }
+    .curtain-right::after { left: 5px; }
+
+    /* Drama Stage Curtain Parting Motion (Sweeps & Gathers to Both Sides) */
+    .stage-overlay.opening .curtain-left {
+      transform: translateX(-86%) scaleX(0.32) skewX(-6deg);
+    }
+    .stage-overlay.opening .curtain-right {
+      transform: translateX(86%) scaleX(0.32) skewX(6deg);
+    }
+
+    /* Warm Theater Spotlight Beam on Center Stage */
+    .stage-spotlight {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 48%, rgba(255, 232, 180, 0.26) 0%, rgba(160, 18, 42, 0.08) 42%, rgba(15, 0, 4, 0.58) 85%);
+      transition: opacity 0.6s ease;
+      animation: spotBreath 4s ease-in-out infinite alternate;
+    }
+    @keyframes spotBreath {
+      0% { opacity: 0.85; }
+      100% { opacity: 1; }
+    }
+    .stage-overlay.opening .stage-spotlight { opacity: 0; }
+
+    /* Center Stage Title & "Invites you" Rounded Rectangle Button */
+    .stage-center {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.4s ease, transform 0.55s ease;
+    }
+    .stage-overlay.opening .stage-center {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+
+    .stage-plaque {
+      background: linear-gradient(155deg, rgba(84, 8, 22, 0.92), rgba(38, 3, 11, 0.96));
+      border: 2px solid var(--gold);
+      outline: 1px solid rgba(246, 227, 186, 0.55);
+      outline-offset: -7px;
+      border-radius: 18px;
+      padding: 24px 28px 22px;
+      max-width: 340px;
+      width: 88%;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78), 0 0 28px rgba(200, 155, 84, 0.28);
+      margin-bottom: 26px;
+    }
+    .plaque-top-orn {
+      color: var(--gold-light);
+      font-size: 13px;
+      letter-spacing: 5px;
+      margin-bottom: 6px;
+    }
+    .plaque-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      color: #fff6e5;
+      line-height: 1.08;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+    }
+    .plaque-together {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 7px;
+    }
+
+    /* Rounded Rectangle Button: "Invites you" */
+    .rect-open-btn {
+      background: linear-gradient(135deg, #fff1cc 0%, #dfb062 48%, #b87e2e 100%);
+      color: #36050f;
+      border: 2px solid #fff7e2;
+      border-radius: 14px;
+      padding: 15px 40px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(246, 227, 186, 0.45);
+      animation: btnGlow 2.2s infinite ease-in-out;
+      transition: transform 0.2s ease;
+    }
+    .rect-open-btn:active { transform: scale(0.95); }
+    @keyframes btnGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 26px rgba(0,0,0,0.6), 0 0 18px rgba(246,227,186,0.45); }
+      50% { transform: scale(1.04); box-shadow: 0 12px 34px rgba(0,0,0,0.65), 0 0 32px rgba(255,240,196,0.88); }
+    }
+
+    .vol-hint {
+      margin-top: 22px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.7px;
+      color: #fff2f4;
+      background: rgba(34, 3, 10, 0.8);
+      border: 1px solid rgba(246, 227, 186, 0.42);
+      padding: 6px 15px;
+      border-radius: 20px;
+    }
+
+    /* =====================================================
+       2. RESPONSIVE HERO SECTION (hero-bg.jpg)
+       ===================================================== */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: calc(var(--w) * 1.48);
+      background-color: #fbf2e4;
+      overflow: hidden;
+    }
+    .hero-bg-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+      transform: scale(1.06);
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-section.revealed .hero-bg-img { transform: scale(1); }
+
+    .lamp-glow {
+      position: absolute;
+      left: 5%;
+      bottom: 36.5%;
+      width: calc(var(--w) * 0.16);
+      height: calc(var(--w) * 0.12);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 242, 178, 0.9) 0%, rgba(255, 179, 0, 0.38) 45%, transparent 75%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 2;
+      animation: lampFlicker 1.8s infinite alternate ease-in-out;
+    }
+    @keyframes lampFlicker { 0% { transform: scale(0.9); opacity: 0.65; } 100% { transform: scale(1.16); opacity: 1; } }
+
+    .sparkle-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+    .sparkle { position: absolute; bottom: 10%; border-radius: 50%; background: radial-gradient(circle, #fff8e7 0%, #e07aa0 65%, transparent 100%); opacity: 0; animation: floatUp linear infinite; }
+    @keyframes floatUp { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.45; } 100% { transform: translateY(calc(var(--w) * -1.05)) scale(1.2); opacity: 0; } }
+
+    .hero-body {
+      position: absolute;
+      top: 17%; left: 16%; right: 16%; bottom: 24%;
+      z-index: 3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .hero-animate { opacity: 0; transform: translateY(16px); transition: opacity 0.95s ease, transform 0.95s ease; }
+    .hero-section.revealed .hero-animate { opacity: 1; transform: translateY(0); }
+    .hero-section.revealed .d1 { transition-delay: 0.25s; }
+    .hero-section.revealed .d2 { transition-delay: 0.48s; }
+    .hero-section.revealed .d3 { transition-delay: 0.7s; }
+
+    .hero-blessing { font-family: 'Montserrat', sans-serif; font-size: calc(var(--w) * 0.02); letter-spacing: 2px; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: calc(var(--w) * 0.022); }
+    .hero-quote { font-style: italic; font-size: calc(var(--w) * 0.036); line-height: 1.44; color: #5b3140; margin-bottom: calc(var(--w) * 0.03); }
+    .name-main { font-size: calc(var(--w) * 0.115); font-weight: 600; color: var(--berry); line-height: 1.02; display: block; text-shadow: 0 1px 12px rgba(255, 250, 242, 0.95); }
+    .weds-word { font-family: 'Great Vibes', cursive; font-size: calc(var(--w) * 0.082); color: var(--rose); display: block; margin: calc(var(--w) * 0.008) 0; }
+    .hero-date-pill { margin-top: calc(var(--w) * 0.028); font-family: 'Montserrat', sans-serif; font-size: calc(var(--w) * 0.023); font-weight: 600; letter-spacing: 2.2px; color: var(--berry); border-top: 1px solid rgba(201, 59, 107, 0.4); border-bottom: 1px solid rgba(201, 59, 107, 0.4); padding: 5px 14px; }
+
+    .countdown-row { display: flex; gap: calc(var(--w) * 0.018); justify-content: center; margin-top: calc(var(--w) * 0.038); width: 100%; }
+    .cd-card { background: rgba(255, 249, 251, 0.9); border: 1px solid rgba(201, 59, 107, 0.42); border-radius: 8px; min-width: calc(var(--w) * 0.132); padding: calc(var(--w) * 0.018) calc(var(--w) * 0.012); box-shadow: 0 5px 14px rgba(89, 16, 50, 0.1); }
+    .cd-num { font-size: calc(var(--w) * 0.052); font-weight: 600; color: var(--rose); line-height: 1; }
+    .cd-lbl { font-family: 'Montserrat', sans-serif; font-size: calc(var(--w) * 0.018); letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+
+    /* =====================================================
+       3. "WITH GRATEFUL HEARTS" (couple.png + KANNADA QUOTE)
+       ===================================================== */
+    .grateful-section {
+      position: relative;
+      min-height: clamp(610px, calc(var(--w) * 1.44), 760px);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 46px 18px 52px;
+      background-color: var(--berry-deep);
+      overflow: hidden;
+    }
+    .couple-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; z-index: 0; }
+    .couple-vignette { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(51, 7, 27, 0.65) 0%, rgba(51, 7, 27, 0.15) 42%, rgba(51, 7, 27, 0.86) 100%); z-index: 1; }
+    .grateful-header { text-align: center; color: #fff; z-index: 3; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85); }
+    .grateful-kicker { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-light); display: block; margin-bottom: 6px; }
+    .grateful-header h2 { font-size: 36px; font-weight: 400; }
+
+    .petals-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+    .petal { position: absolute; top: -24px; width: 14px; height: 18px; border-radius: 65% 35% 70% 30% / 60% 45% 55% 40%; animation: fallPetal linear forwards; }
+    @keyframes fallPetal { 0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.95; } 50% { transform: translateY(350px) rotate(160deg) translateX(18px); } 100% { transform: translateY(730px) rotate(320deg) translateX(-14px); opacity: 0; } }
+
+    .msg-card-box { width: 100%; max-width: 400px; z-index: 4; margin-top: auto; cursor: pointer; }
+    .frosted-card { background: rgba(255, 249, 251, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1.5px solid rgba(201, 59, 107, 0.5); border-radius: 16px; padding: 26px 20px; text-align: center; box-shadow: 0 14px 36px rgba(34, 4, 18, 0.55); }
+    .card-closed { padding: 14px 8px; }
+    .open-script { font-family: 'Great Vibes', cursive; font-size: 46px; color: var(--rose); line-height: 1.05; }
+    .open-caption { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+    .card-open { display: none; animation: fadeMsg 0.55s ease forwards; }
+    .frosted-card.is-open .card-closed { display: none; }
+    .frosted-card.is-open .card-open { display: block; }
+    @keyframes fadeMsg { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .kn-love-quote {
+      font-family: 'Noto Serif Kannada', serif;
+      font-size: 15px; line-height: 1.75; color: var(--berry);
+      background: linear-gradient(135deg, #fff1f6 0%, #fde7ef 100%);
+      border-left: 3px solid var(--rose); border-right: 3px solid var(--rose);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-weight: 600;
+    }
+    .msg-text p { font-size: 16px; line-height: 1.58; color: var(--ink); margin-bottom: 10px; }
+    .msg-sign { font-family: 'Montserrat', sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); margin-top: 12px; }
+
+    /* =====================================================
+       4. "OUR FAMILIES"
+       ===================================================== */
+    .families-section { padding: 52px 24px 56px; background: radial-gradient(circle at 50% 0%, #ffffff 0%, #fff4f8 58%, #fae3ec 100%); text-align: center; border-top: 4px solid var(--rose); border-bottom: 4px solid var(--gold); }
+    .kicker-sm { font-family: 'Montserrat', sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--rose); margin-bottom: 6px; }
+    .sec-title { font-size: 36px; font-weight: 500; color: var(--berry); margin-bottom: 10px; }
+    .sec-sub { font-style: italic; font-size: 16px; color: var(--muted); max-width: 350px; margin: 0 auto 24px; line-height: 1.5; }
+
+    .fam-card { background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(201, 59, 107, 0.28); border-radius: 16px; padding: 20px 18px; box-shadow: 0 6px 20px rgba(89, 16, 50, 0.06); }
+    .fam-role { font-family: 'Montserrat', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--rose); margin-bottom: 4px; }
+    .fam-person { font-size: 29px; font-weight: 600; color: var(--berry); margin-bottom: 6px; }
+    .fam-parents { font-size: 16.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .fam-place { font-size: 14.5px; color: var(--muted); line-height: 1.48; }
+
+    .and-divider { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px auto; font-family: 'Great Vibes', cursive; font-size: 28px; color: var(--rose); }
+    .and-divider::before, .and-divider::after { content: ''; width: 54px; height: 1px; background: linear-gradient(90deg, transparent, var(--rose), transparent); }
+
+    .compliments-box { margin-top: 22px; background: rgba(255, 255, 255, 0.72); border: 1px dashed rgba(201, 59, 107, 0.4); border-radius: 14px; padding: 18px 16px; font-size: 14px; color: #5b3140; line-height: 1.62; text-align: center; }
+    .compliments-box strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); margin: 10px 0 6px; }
+    .compliments-box strong:first-child { margin-top: 0; }
+
+    /* =====================================================
+       5. "ARATHAKSHATHE" (VELVET BERRY)
+       ===================================================== */
+    .reception-section { padding: 54px 20px; background: radial-gradient(circle at 50% 15%, rgba(224, 82, 130, 0.28) 0%, transparent 55%), linear-gradient(180deg, #430a24 0%, #6b153d 52%, #33071b 100%); color: #fff5f9; text-align: center; border-bottom: 3px solid var(--gold); }
+    .reception-section .sec-title { color: #ffffff; }
+    .reception-section .sec-sub { color: #f6cedd; }
+    .rec-row { display: flex; gap: 12px; margin: 22px 0; align-items: stretch; }
+    .rec-date-box { background: #fff9fb; color: var(--berry); border-radius: 14px; min-width: 82px; padding: 14px 10px; display: flex; flex-direction: column; justify-content: center; }
+    .rec-info-box { flex: 1; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(246, 227, 186, 0.42); border-radius: 14px; padding: 14px 16px; text-align: left; display: flex; flex-direction: column; justify-content: center; }
+    .rec-info-box h4 { font-size: 21px; color: #fff; }
+    .rec-info-box p { font-family: 'Montserrat', sans-serif; font-size: 11.5px; color: #fbd7e4; margin-top: 4px; }
+
+    /* =====================================================
+       6. "THE WEDDING & VENUE"
+       ===================================================== */
+    .wedding-section { padding: 52px 20px; background: var(--silk); text-align: center; }
+    .loc-city { font-size: 28px; font-weight: 500; color: var(--berry); margin-bottom: 22px; }
+    .schedule-card, .venue-white-card { background: #ffffff; border: 1px solid rgba(201, 59, 107, 0.22); border-radius: 18px; padding: 20px 18px; margin-bottom: 18px; box-shadow: 0 6px 22px rgba(89, 16, 50, 0.06); }
+    .schedule-card { text-align: left; }
+    .day-row { display: flex; gap: 14px; padding: 12px 0; }
+    .date-col { min-width: 72px; text-align: center; padding-right: 12px; border-right: 1px solid #efd3de; display: flex; flex-direction: column; justify-content: center; }
+    .date-num { font-size: 32px; font-weight: 600; color: var(--rose); line-height: 1; }
+    .date-mon { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: var(--berry); margin-top: 3px; }
+    .date-day { font-family: 'Montserrat', sans-serif; font-size: 8.5px; color: var(--muted); margin-top: 2px; }
+    .events-col { flex: 1; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+    .ev-item h4 { font-size: 19px; font-weight: 600; color: var(--berry); }
+    .kn-tag { font-family: 'Noto Serif Kannada', serif; font-size: 12.5px; color: var(--rose); display: block; margin-top: 2px; }
+    .ev-time { font-family: 'Montserrat', sans-serif; font-size: 11.5px; color: var(--ink); margin-top: 4px; }
+
+    .venue-white-card { padding: 26px 20px; }
+    .venue-title-lg { font-size: 24px; font-weight: 600; color: var(--berry); line-height: 1.32; margin: 8px 0 8px; }
+    .venue-sub-loc { font-family: 'Montserrat', sans-serif; font-size: 12px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+    .dir-btn-rose { display: inline-block; background: linear-gradient(135deg, #c93b6b 0%, #8c1b48 100%); color: #ffffff; text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 14px 30px; border-radius: 30px; box-shadow: 0 6px 18px rgba(140, 27, 72, 0.35); }
+
+    /* =====================================================
+       7. "EXPLORE ROYAL MYSURU"
+       ===================================================== */
+    .explore-section { padding: 52px 20px; background: #fff9fb; text-align: left; border-top: 1px solid #f2dce5; }
+    .explore-sub { font-size: 16px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+    .travel-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .travel-pill { background: #ffffff; border: 1px solid #efd2de; border-radius: 12px; padding: 12px 10px; text-align: center; }
+    .travel-pill strong { display: block; font-size: 16px; color: var(--berry); }
+    .travel-pill span { font-family: 'Montserrat', sans-serif; font-size: 10.5px; color: var(--muted); }
+
+    .place-slider-card { background: #ffffff; border: 1px solid rgba(201, 59, 107, 0.2); border-radius: 18px; padding: 24px 20px; box-shadow: 0 6px 22px rgba(89, 16, 50, 0.06); position: relative; min-height: 215px; }
+    .slide-badge { position: absolute; top: 18px; right: 18px; background: #fdeaf1; color: var(--rose); font-family: 'Montserrat', sans-serif; font-size: 10.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px; }
+    .slide-name { font-size: 27px; font-weight: 600; color: var(--berry); margin: 6px 0 8px; }
+    .slide-dist { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 10.5px; background: #fdeaf1; color: var(--berry); padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+    .slide-desc { font-size: 15.5px; color: #5c3745; line-height: 1.55; }
+    .slider-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding: 0 8px; }
+    .arrow-btn { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 1px solid #e6c5d3; color: var(--berry); font-size: 16px; cursor: pointer; }
+    .swipe-hint { font-family: 'Montserrat', sans-serif; font-size: 9.5px; letter-spacing: 2px; color: var(--muted); }
+
+    /* =====================================================
+       8. FOOTER (NO RSVP NUMBER)
+       ===================================================== */
+    .footer-section { padding: 54px 24px 64px; background: linear-gradient(180deg, #fff4f8 0%, #fae4ed 100%); text-align: center; border-top: 2px solid var(--gold); }
+    .footer-thanks { font-size: 40px; font-weight: 500; color: var(--berry); margin: 4px 0 12px; }
+    .footer-note { font-size: 16px; color: var(--muted); max-width: 320px; margin: 0 auto 18px; line-height: 1.55; }
+    .footer-names { font-family: 'Great Vibes', cursive; font-size: 36px; color: var(--rose); margin-bottom: 14px; }
+    .welcome-pill { display: inline-block; border: 1px solid var(--gold); background: rgba(255,255,255,0.7); border-radius: 30px; padding: 8px 22px; font-style: italic; font-size: 14px; color: var(--berry); margin-bottom: 14px; }
+    .tag-line { font-family: 'Montserrat', sans-serif; font-size: 10.5px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  </style>
+</head>
+<body>
+
+  <audio id="customMp3" src="music.mp3" loop preload="none"></audio>
+  <button class="audio-btn" id="audioBtn" onclick="toggleAudio()" aria-label="Toggle Flute Music">❚❚</button>
+
+  <!-- =====================================================
+       1. RED VELVET DRAMA STAGE CURTAIN SCREEN
+       ===================================================== -->
+  <div class="stage-overlay" id="stageOverlay">
+    <!-- Top Scalloped Velvet Pelmet & Gold Tassels -->
+    <svg class="stage-valance" viewBox="0 0 520 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="valGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b020b"/>
+          <stop offset="55%" stop-color="#8b0d22"/>
+          <stop offset="100%" stop-color="#590512"/>
+        </linearGradient>
+        <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#9e6d24"/>
+          <stop offset="50%" stop-color="#fae6be"/>
+          <stop offset="100%" stop-color="#9e6d24"/>
+        </linearGradient>
+      </defs>
+      <!-- Top Gold Stage Rod -->
+      <rect x="0" y="0" width="520" height="7" fill="url(#goldTrim)"/>
+      <!-- 3 Draped Velvet Swags -->
+      <path d="M0 7 H520 V38 Q433 88 346 38 Q260 94 174 38 Q87 88 0 38 Z" fill="url(#valGrad)"/>
+      <!-- Inner Shadow Folds on Swags -->
+      <path d="M12 18 Q87 64 162 18 M186 18 Q260 68 334 18 M358 18 Q433 64 508 18" stroke="rgba(30,0,6,0.45)" stroke-width="4" fill="none"/>
+      <!-- Shimmering Gold Scallop Border -->
+      <path d="M0 38 Q87 88 174 38 Q260 94 346 38 Q433 88 520 38" stroke="url(#goldTrim)" stroke-width="4.5" fill="none"/>
+      <!-- Hanging Gold Tassels -->
+      <line x1="174" y1="38" x2="174" y2="66" stroke="#f6e3ba" stroke-width="2.5"/>
+      <ellipse cx="174" cy="70" rx="5" ry="7" fill="#d4a359"/>
+      <line x1="346" y1="38" x2="346" y2="66" stroke="#f6e3ba" stroke-width="2.5"/>
+      <ellipse cx="346" cy="70" rx="5" ry="7" fill="#d4a359"/>
+    </svg>
+
+    <!-- Parting Left & Right Velvet Curtains -->
+    <div class="curtain-track">
+      <div class="curtain-half curtain-left"></div>
+      <div class="curtain-half curtain-right"></div>
+    </div>
+
+    <!-- Warm Stage Spotlight -->
+    <div class="stage-spotlight"></div>
+
+    <!-- Center Stage Plaque & Rounded Rectangle Button -->
+    <div class="stage-center">
+      <div class="stage-plaque">
+        <div class="plaque-top-orn">✦ 🪷 ✦</div>
+        <h1 class="plaque-names">Sagar &amp; Kavya</h1>
+        <div class="plaque-together">Together</div>
+      </div>
+
+      <button class="rect-open-btn" id="openBtn" onclick="openStageCurtains()">
+        Invites you
+      </button>
+
+      <div class="vol-hint">🔊 Turn on volume for melodious flute</div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MAIN RESPONSIVE INVITATION
+       ===================================================== -->
+  <div class="app-frame">
+
+    <!-- 2. HERO SECTION (hero-bg.jpg) -->
+    <section class="hero-section" id="heroSection">
+      <img
+        src="hero-bg.jpg"
+        alt="Traditional Banana Leaf & Lotus Wedding Backdrop"
+        class="hero-bg-img"
+        onload="this.parentElement.style.minHeight='0';"
+        onerror="if(!this.dataset.f){this.dataset.f='1';this.src='hero-bg.jpeg';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='hero-bg.png';}else{this.style.display='none';}"
+      />
+      <div class="lamp-glow"></div>
+      <div class="sparkle-layer" id="sparkleLayer"></div>
+
+      <div class="hero-body">
+        <div class="hero-blessing hero-animate d1">Sri Ranganathaswamy Prasanna</div>
+        <p class="hero-quote hero-animate d1">
+          “Two souls, one timeless promise.<br>
+          Come celebrate love as we begin our forever,”
+        </p>
+
+        <div class="hero-animate d2">
+          <span class="name-main">Sagar</span>
+          <span class="weds-word">Weds</span>
+          <span class="name-main">Kavya</span>
+        </div>
+
+        <div class="hero-date-pill hero-animate d2">04 DECEMBER 2026 • MYSURU</div>
+
+        <div class="countdown-row hero-animate d3">
+          <div class="cd-card"><div class="cd-num" id="cd-days">06</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-card"><div class="cd-num" id="cd-hours">12</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-card"><div class="cd-num" id="cd-mins">30</div><div class="cd-lbl">Minutes</div></div>
+          <div class="cd-card"><div class="cd-num" id="cd-secs">00</div><div class="cd-lbl">Seconds</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WITH GRATEFUL HEARTS (couple.png + KANNADA ENDLESS LOVE MESSAGE) -->
+    <section class="grateful-section">
+      <img
+        src="couple.png"
+        alt="Sagar and Kavya"
+        class="couple-bg-img"
+        onerror="if(!this.dataset.f){this.dataset.f='1';this.src='couple.jpg';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='couple.jpeg';}else{this.style.display='none';}"
+      />
+      <div class="couple-vignette"></div>
+      <div class="petals-layer" id="petalsLayer"></div>
+
+      <div class="grateful-header">
+        <span class="grateful-kicker">A MOMENT MADE COMPLETE BY YOU</span>
+        <h2>With Grateful Hearts</h2>
+      </div>
+
+      <div class="msg-card-box" onclick="toggleMessageCard()">
+        <div class="frosted-card" id="frostedCard">
+          <div class="card-closed">
+            <div class="open-script">Open</div>
+            <div class="open-caption">A MESSAGE FOR YOU</div>
+          </div>
+
+          <div class="card-open">
+            <div class="kn-love-quote">
+              “ಕಾಲ ಕಳೆದರೂ ಬಾಡದ ಪ್ರೀತಿ, ಜನ್ಮ ಜನ್ಮಕ್ಕೂ ಜೊತೆಯಾಗಿ ಸಾಗುವ ಸಿಹಿ ಬಂಧವಿದು… ನೀನು ಜೊತೆಗಿದ್ದರೆ ಪ್ರತಿ ಹೆಜ್ಜೆಯೂ ಸ್ವರ್ಗವೇ.”
+            </div>
+            <div class="msg-text">
+              <p>Some love stories are written in the stars, and ours becomes truly complete only with the warmth of your presence and blessings.</p>
+              <p>As we hold hands and step into a lifetime of laughter, devotion, and endless love, we warmly invite you to share in our joy and make this celebration unforgettable.</p>
+            </div>
+            <div class="msg-sign">WITH ENDLESS LOVE, SAGAR &amp; KAVYA 🪷</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR FAMILIES -->
+    <section class="families-section">
+      <div class="kicker-sm">|| SRI RANGANATHASWAMY PRASANNA • SRI LAKSHMIDEVI KRUPE ||</div>
+      <h2 class="sec-title">Our Families</h2>
+      <p class="sec-sub">With the blessings of our elders, our families joyfully invite you to grace our wedding celebration</p>
+
+      <div class="fam-card">
+        <div class="fam-role">THE GROOM</div>
+        <div class="fam-person">Chi. Ra. Sagar K.</div>
+        <div class="fam-parents">Son of Smt. Padma &amp; Sri Kumar Gowda</div>
+        <div class="fam-place">
+          Grandson of Smt. Lakshmamma &amp; Late Sri Mayannagowda<br>
+          Chikkasandra, Santhebachahalli Hobli, K.R. Pete Taluk, Mandya District
+        </div>
+      </div>
+
+      <div class="and-divider">And</div>
+
+      <div class="fam-card">
+        <div class="fam-role">THE BRIDE</div>
+        <div class="fam-person">Chi. Sow. Kavyashree S.</div>
+        <div class="fam-parents">Daughter of Smt. Jayalakshmi &amp; Sri Shantharaju</div>
+        <div class="fam-place">
+          Kettahalli Village, Kirugavalu Hobli,<br>
+          Malavalli Taluk, Mandya District
+        </div>
+      </div>
+
+      <div class="compliments-box">
+        <strong>Warmly Welcoming You (ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು)</strong>
+        Smt. Susheela &amp; Sri John (Mysuru) • Smt. Padma &amp; Sri Kumar (Mysuru)<br>
+        Smt. Sushma &amp; Sri Kiran Gowda (Bengaluru) • Sri Diyan Gowda (Bengaluru) • Late Santhosh (Chikkasandra)
+
+        <strong>Best Compliments From (ತಮ್ಮ ಸುಖಾಗಮನವನ್ನು ಬಯಸುವವರು)</strong>
+        Smt. Lakshmamma &amp; Late Sri Mayannagowda (Chikkasandra) • Smt. Puttamma &amp; Late Sri Papegowda (Bhadravathi)<br>
+        Smt. Bhagyamma &amp; Sri Shankaregowda (Bhadravathi) • Smt. Yashodha &amp; Sri Krishnegowda (Chikkasandra)<br>
+        Smt. Rathnamma &amp; Sri Krishnegowda (Chikkasandra) • Smt. Ambuja &amp; Sri Suresh Gowda (Bhadravathi)<br>
+        Smt. Manjula &amp; Sri Umesh Gowda (Bhadravathi) • Villagers, Relatives &amp; Friends
+      </div>
+    </section>
+
+    <!-- 5. ARATHAKSHATHE -->
+    <section class="reception-section">
+      <div class="kicker-sm" style="color:var(--gold-light);">CELEBRATIONS BEGIN</div>
+      <h2 class="sec-title">Arathakshathe</h2>
+      <p class="sec-sub">An evening of music, blessings, and joyful togetherness ahead of the auspicious morning</p>
+
+      <div class="rec-row">
+        <div class="rec-date-box">
+          <div class="date-num" style="color:var(--rose);">03</div>
+          <div class="date-mon">DEC</div>
+          <div class="date-day">THURSDAY</div>
+        </div>
+        <div class="rec-info-box">
+          <h4>✨ Sthambha Muhurtham &amp; Arathakshathe</h4>
+          <p>ಸ್ಥಂಭಮುಹೂರ್ತ ಹಾಗೂ ಆರತಕ್ಷತೆ</p>
+          <p style="color:#ffffff;font-weight:600;">🕖 7:00 PM Onwards</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE WEDDING & VENUE -->
+    <section class="wedding-section">
+      <div class="kicker-sm">AUSPICIOUS CEREMONY</div>
+      <h2 class="sec-title">The Wedding</h2>
+      <p class="sec-sub">Join us as sacred vows are exchanged in the presence of family and friends</p>
+
+      <div class="kicker-sm">LOCATION</div>
+      <div class="loc-city">Jayalakshmipuram, Mysuru</div>
+
+      <div class="schedule-card">
+        <div class="day-row">
+          <div class="date-col">
+            <div class="date-num">04</div>
+            <div class="date-mon">DEC</div>
+            <div class="date-day">FRIDAY</div>
+          </div>
+          <div class="events-col">
+            <div class="ev-item">
+              <h4>🪷 Dhara Muhurtham</h4>
+              <span class="kn-tag">ಧಾರಾಮುಹೂರ್ತ • ಧನಸ್ಸು ಲಗ್ನ (Dhanu Lagna)</span>
+              <div class="ev-time"><strong>9:45 AM to 10:25 AM</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="venue-white-card">
+        <div class="kicker-sm">WEDDING &amp; RECEPTION VENUE</div>
+        <div class="venue-title-lg">Sri Kshetra Dharmasthala Manjunathaswamy Kalyana Mantapa</div>
+        <div class="venue-sub-loc">📍 Hospital Road, Jayalakshmipuram, Mysuru – 570012</div>
+        <a href="https://maps.app.goo.gl/gCnpVedufa6GQTc89" target="_blank" rel="noopener noreferrer" class="dir-btn-rose">
+          ➤ GET DIRECTIONS
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. LOCATION & PLACES TO EXPLORE (MYSURU) -->
+    <section class="explore-section">
+      <div class="kicker-sm">TRAVEL &amp; NEARBY HIGHLIGHTS</div>
+      <h2 class="sec-title" style="line-height:1.1;">Explore<br>Royal Mysuru</h2>
+      <p class="explore-sub">Easy transit points and iconic heritage sights just minutes from the wedding venue.</p>
+
+      <div class="travel-pills">
+        <div class="travel-pill">
+          <strong>Mysuru Junction</strong>
+          <span>Railway Station (~3.5 km)</span>
+        </div>
+        <div class="travel-pill">
+          <strong>Suburban Bus Stand</strong>
+          <span>KSRTC Hub (~5 km)</span>
+        </div>
+      </div>
+
+      <div class="place-slider-card">
+        <span class="slide-badge" id="slideCount">01 / 04</span>
+        <div class="kicker-sm" id="slideCat">ROYAL HERITAGE</div>
+        <div class="slide-name" id="slideName">Mysuru Palace</div>
+        <div class="slide-dist" id="slideDist">~4.5 km from Venue</div>
+        <p class="slide-desc" id="slideDesc">The iconic Indo-Saracenic residence of the Wadiyar dynasty, dazzling with golden arches, stained glass, and evening illumination.</p>
+      </div>
+
+      <div class="slider-controls">
+        <button class="arrow-btn" onclick="changePlace(-1)" aria-label="Previous place">←</button>
+        <span class="swipe-hint">TAP ARROWS TO EXPLORE</span>
+        <button class="arrow-btn" onclick="changePlace(1)" aria-label="Next place">→</button>
+      </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="footer-section">
+      <div style="font-size:18px;margin-bottom:8px;">🪷</div>
+      <div class="kicker-sm">WITH GRATEFUL HEARTS</div>
+      <div class="footer-thanks">Thank You</div>
+      <p class="footer-note">Your love, warmth, and blessings mean the world to us as we step into this beautiful new chapter together.</p>
+      <div class="footer-names">Sagar &amp; Kavya</div>
+      <div class="welcome-pill">We look forward to celebrating with you</div>
+      <div class="tag-line">#SagarWedsKavya • 04.12.2026</div>
+    </footer>
+
+  </div>
+
+  <script>
+    /* ==============================================================
+       0. HERO FLOATING SPARKLES
+       ============================================================== */
+    (function initSparkles() {
+      var l = document.getElementById('sparkleLayer');
+      if (!l) return;
+      for (var i = 0; i < 14; i++) {
+        var d = document.createElement('div');
+        d.className = 'sparkle';
+        d.style.left = (15 + Math.random() * 70) + '%';
+        d.style.animationDuration = (6.5 + Math.random() * 6) + 's';
+        d.style.animationDelay = (Math.random() * 6) + 's';
+        var sz = (3 + Math.random() * 4) + 'px';
+        d.style.width = sz; d.style.height = sz;
+        l.appendChild(d);
+      }
+    })();
+
+    /* ==============================================================
+       1. MELODIOUS SOLO BANSURI FLUTE (RAGA BHUPALI IN G MAJOR)
+       ============================================================== */
+    var audioCtx = null, masterGain = null, isPlaying = false, usingMp3 = false;
+
+    function startMelodiousFlute() {
+      try {
+        var mp3 = document.getElementById('customMp3');
+        if (mp3 && mp3.readyState >= 2) {
+          mp3.volume = 0.35; mp3.play(); usingMp3 = true; isPlaying = true; return;
+        }
+      } catch (e) {}
+
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.42, audioCtx.currentTime + 2.4);
+        masterGain.connect(audioCtx.destination);
+
+        var d1 = audioCtx.createDelay(); d1.delayTime.value = 0.36;
+        var d2 = audioCtx.createDelay(); d2.delayTime.value = 0.54;
+        var fb = audioCtx.createGain(); fb.gain.value = 0.34;
+        var wetLP = audioCtx.createBiquadFilter();
+        wetLP.type = 'lowpass'; wetLP.frequency.value = 1150;
+
+        d1.connect(wetLP); d2.connect(wetLP);
+        wetLP.connect(fb); fb.connect(d1);
+        wetLP.connect(masterGain);
+
+        [98.00, 146.83, 196.00].forEach(function(freq, idx) {
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sine'; o.frequency.value = freq;
+          g.gain.value = idx === 2 ? 0.014 : 0.02;
+          o.connect(g); g.connect(masterGain); o.start();
+        });
+
+        var bufLen = audioCtx.sampleRate * 2;
+        var noiseBuf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+        var data = noiseBuf.getChannelData(0);
+        for (var i = 0; i < bufLen; i++) { data[i] = (Math.random() * 2 - 1) * 0.25; }
+
+        var phrases = [
+          [
+            { f: 392.00, to: 440.00, dur: 1.25 },
+            { f: 440.00, to: 493.88, dur: 1.05 },
+            { f: 493.88, to: 587.33, dur: 1.55 },
+            { f: 587.33, to: 493.88, dur: 1.45 }
+          ],
+          [
+            { f: 587.33, to: 659.25, dur: 1.15 },
+            { f: 659.25, to: 783.99, dur: 1.80 },
+            { f: 659.25, to: 587.33, dur: 1.15 },
+            { f: 493.88, to: 440.00, dur: 1.45 }
+          ],
+          [
+            { f: 440.00, to: 493.88, dur: 1.05 },
+            { f: 440.00, to: 392.00, dur: 1.35 },
+            { f: 329.63, to: 392.00, dur: 2.15 }
+          ]
+        ];
+        var pIdx = 0;
+
+        function playBansuriPhrase() {
+          if (!isPlaying || !audioCtx || audioCtx.state !== 'running') return;
+          var ph = phrases[pIdx++ % phrases.length];
+          var offset = 0;
+
+          ph.forEach(function(n) {
+            var t = audioCtx.currentTime + offset;
+            var dur = n.dur;
+
+            var osc = audioCtx.createOscillator(), harm = audioCtx.createOscillator();
+            var harmG = audioCtx.createGain();
+            osc.type = 'sine'; harm.type = 'triangle'; harmG.gain.value = 0.055;
+
+            osc.frequency.setValueAtTime(n.f, t);
+            osc.frequency.exponentialRampToValueAtTime(n.to, t + dur * 0.42);
+            osc.frequency.setValueAtTime(n.to, t + dur * 0.85);
+
+            harm.frequency.setValueAtTime(n.f * 2, t);
+            harm.frequency.exponentialRampToValueAtTime(n.to * 2, t + dur * 0.42);
+
+            var vib = audioCtx.createOscillator(), vibG = audioCtx.createGain();
+            vib.frequency.value = 4.9;
+            vibG.gain.setValueAtTime(0.01, t);
+            vibG.gain.linearRampToValueAtTime(3.6, t + dur * 0.55);
+            vib.connect(vibG); vibG.connect(osc.frequency);
+
+            var breath = audioCtx.createBufferSource(); breath.buffer = noiseBuf;
+            var bFilt = audioCtx.createBiquadFilter(); bFilt.type = 'bandpass'; bFilt.frequency.value = 1750; bFilt.Q.value = 3;
+            var bGain = audioCtx.createGain();
+            bGain.gain.setValueAtTime(0.0001, t);
+            bGain.gain.linearRampToValueAtTime(0.012, t + 0.16);
+            bGain.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.85);
+
+            var lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1350;
+            var env = audioCtx.createGain();
+            env.gain.setValueAtTime(0.0001, t);
+            env.gain.linearRampToValueAtTime(0.095, t + 0.24);
+            env.gain.setValueAtTime(0.082, t + dur - 0.32);
+            env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+            osc.connect(lp);
+            harm.connect(harmG); harmG.connect(lp);
+            breath.connect(bFilt); bFilt.connect(bGain); bGain.connect(lp);
+            lp.connect(env);
+            env.connect(masterGain); env.connect(d1); env.connect(d2);
+
+            osc.start(t); harm.start(t); vib.start(t); breath.start(t);
+            osc.stop(t + dur + 0.08); harm.stop(t + dur + 0.08);
+            vib.stop(t + dur + 0.08); breath.stop(t + dur + 0.08);
+
+            offset += dur - 0.08;
+          });
+        }
+
+        isPlaying = true;
+        playBansuriPhrase();
+        setInterval(playBansuriPhrase, 6800);
+      } catch (e) {}
+    }
+
+    /* ==============================================================
+       2. DRAMA STAGE CURTAIN OPENING
+       ============================================================== */
+    function openStageCurtains() {
+      var ov = document.getElementById('stageOverlay');
+      var btn = document.getElementById('audioBtn');
+      var hero = document.getElementById('heroSection');
+
+      if (ov) {
+        ov.classList.add('opening');
+        setTimeout(function() { ov.style.display = 'none'; }, 1900);
+      }
+      if (hero) {
+        setTimeout(function() { hero.classList.add('revealed'); }, 450);
+      }
+      if (btn) btn.classList.add('visible');
+
+      startMelodiousFlute();
+    }
+
+    function toggleAudio() {
+      var btn = document.getElementById('audioBtn');
+      if (usingMp3) {
+        var mp3 = document.getElementById('customMp3');
+        if (isPlaying) { mp3.pause(); isPlaying = false; btn.textContent = '▶'; }
+        else { mp3.play(); isPlaying = true; btn.textContent = '❚❚'; }
+        return;
+      }
+      if (!audioCtx) return;
+      if (isPlaying) { audioCtx.suspend(); isPlaying = false; btn.textContent = '▶'; }
+      else { audioCtx.resume(); isPlaying = true; btn.textContent = '❚❚'; }
+    }
+
+    /* ==============================================================
+       3. INTERACTIVE MESSAGE CARD + LOTUS & JASMINE PETALS
+       ============================================================== */
+    function toggleMessageCard() {
+      document.getElementById('frostedCard').classList.toggle('is-open');
+      var layer = document.getElementById('petalsLayer');
+      var shades = [
+        'radial-gradient(circle at 30% 30%, #fff0f5, #f59bb9 70%, #d45d87 100%)',
+        'radial-gradient(circle at 30% 30%, #ffffff, #fce4ec 70%, #e5a3b8 100%)',
+        'radial-gradient(circle at 30% 30%, #ffffff, #f7f1e3 70%, #e2cfa9 100%)'
+      ];
+      for (var i = 0; i < 24; i++) {
+        var p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = (Math.random() * 92) + '%';
+        p.style.background = shades[i % shades.length];
+        p.style.animationDuration = (3.0 + Math.random() * 2.4) + 's';
+        p.style.animationDelay = (Math.random() * 1.0) + 's';
+        layer.appendChild(p);
+        (function(el) { setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 5800); })(p);
+      }
+    }
+
+    /* ==============================================================
+       4. MYSURU PLACES TO EXPLORE CAROUSEL
+       ============================================================== */
+    var places = [
+      { cat: "ROYAL HERITAGE", name: "Mysuru Palace", dist: "~4.5 km from Venue", desc: "The iconic Indo-Saracenic residence of the Wadiyar dynasty, dazzling with golden arches, stained glass, and evening illumination." },
+      { cat: "SACRED HILLTOP", name: "Sri Chamundeshwari Temple", dist: "~15 km from Venue", desc: "Perched atop Chamundi Hills overlooking the entire city of Mysuru, one of Karnataka’s most revered Shakti Peethas." },
+      { cat: "GARDENS & FOUNTAINS", name: "Brindavan Gardens (KRS)", dist: "~18 km from Venue", desc: "Lush symmetric terrace gardens beside the Krishnarajasagara Dam, celebrated for its evening musical fountain show." },
+      { cat: "NATURE & WILDLIFE", name: "Mysuru Zoo & Karanji Lake", dist: "~6 km from Venue", desc: "One of India’s oldest and finest zoological parks paired with a tranquil lakeside nature walk and butterfly park." }
+    ];
+    var placeIdx = 0;
+
+    function changePlace(step) {
+      placeIdx = (placeIdx + step + places.length) % places.length;
+      var item = places[placeIdx];
+      document.getElementById('slideCount').textContent = '0' + (placeIdx + 1) + ' / 0' + places.length;
+      document.getElementById('slideCat').textContent = item.cat;
+      document.getElementById('slideName').textContent = item.name;
+      document.getElementById('slideDist').textContent = item.dist;
+      document.getElementById('slideDesc').textContent = item.desc;
+    }
+
+    /* ==============================================================
+       5. LIVE COUNTDOWN TO 04 DEC 2026, 09:45 AM IST
+       ============================================================== */
+    var weddingTime = new Date('2026-12-04T09:45:00+05:30').getTime();
+    function tick() {
+      var diff = weddingTime - new Date().getTime();
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = (d < 10 ? '0' : '') + d;
+      document.getElementById('cd-hours').textContent = (h < 10 ? '0' : '') + h;
+      document.getElementById('cd-mins').textContent = (m < 10 ? '0' : '') + m;
+      document.getElementById('cd-secs').textContent = (s < 10 ? '0' : '') + s;
+    }
+    setInterval(tick, 1000);
+    tick();
+  </script>
+</body>
+</html>
+<!-- END OF FILE -->
